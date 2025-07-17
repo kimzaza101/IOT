@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farming Dashboard - AI Agriculture Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1><i class="fas fa-seedling"></i> Smart Farming Dashboard</h1>
+            <div class="status-indicator">
+                <span class="status-dot online"></span>
+                <span>All Farm Systems Online</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="stats-grid">
+            <div class="stat-card temperature">
+                <div class="stat-header">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>Soil Temperature</h3>
+                </div>
+                <div class="stat-value">
+                    <span id="temperature">22.8</span>°C
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-arrow-up"></i> +1.2°C
+                </div>
+            </div>
+
+            <div class="stat-card humidity">
+                <div class="stat-header">
+                    <i class="fas fa-tint"></i>
+                    <h3>Soil Moisture</h3>
+                </div>
+                <div class="stat-value">
+                    <span id="humidity">78</span>%
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-arrow-down"></i> -2.5%
+                </div>
+            </div>
+
+            <div class="stat-card pressure">
+                <div class="stat-header">
+                    <i class="fas fa-flask"></i>
+                    <h3>pH Level</h3>
+                </div>
+                <div class="stat-value">
+                    <span id="pressure">6.8</span> pH
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-check"></i> Optimal
+                </div>
+            </div>
+
+            <div class="stat-card devices">
+                <div class="stat-header">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Crop Health Score</h3>
+                </div>
+                <div class="stat-value">
+                    <span id="devices">92</span>%
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-arrow-up"></i> +5%
+                </div>
+            </div>
+
+            <div class="stat-card light">
+                <div class="stat-header">
+                    <i class="fas fa-sun"></i>
+                    <h3>Light Intensity</h3>
+                </div>
+                <div class="stat-value">
+                    <span id="lightIntensity">28,500</span> lux
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-check"></i> Optimal
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-line"></i> Environmental Conditions</h3>
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-area"></i> Crop Growth Analytics</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="device-grid">
+            <div class="device-card">
+                <div class="device-header">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Field Zone A</h4>
+                    <span class="device-status online">Active</span>
+                </div>
+                <div class="device-data">
+                    <div class="data-item">
+                        <span>Crop:</span>
+                        <span>Rice Paddy</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Moisture:</span>
+                        <span>82%</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Light:</span>
+                        <span>32,500 lux</span>
+                    </div>
+                    <div class="data-item">
+                        <span>AI Recommendation:</span>
+                        <span id="livingRoomUpdate">Reduce watering 15%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="device-card">
+                <div class="device-header">
+                    <i class="fas fa-apple-alt"></i>
+                    <h4>Orchard Section B</h4>
+                    <span class="device-status online">Active</span>
+                </div>
+                <div class="device-data">
+                    <div class="data-item">
+                        <span>Crop:</span>
+                        <span>Mango Trees</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Fruit Count:</span>
+                        <span>2,847 detected</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Harvest ETA:</span>
+                        <span id="bedroomUpdate">12 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="device-card">
+                <div class="device-header">
+                    <i class="fas fa-bug"></i>
+                    <h4>Pest Detection Zone</h4>
+                    <span class="device-status warning">Alert</span>
+                </div>
+                <div class="device-data">
+                    <div class="data-item">
+                        <span>Detected:</span>
+                        <span>Aphids (Low risk)</span>
+                    </div>
+                    <div class="data-item">
+                        <span>AI Action:</span>
+                        <span>Deploy beneficial insects</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Last Scan:</span>
+                        <span id="kitchenUpdate">3 min ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="device-card">
+                <div class="device-header">
+                    <i class="fas fa-robot"></i>
+                    <h4>Harvester Bot #1</h4>
+                    <span class="device-status offline">Charging</span>
+                </div>
+                <div class="device-data">
+                    <div class="data-item">
+                        <span>Status:</span>
+                        <span>Docked</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Battery:</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="data-item">
+                        <span>Next Schedule:</span>
+                        <span id="garageUpdate">Tomorrow 6:00 AM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-recommendations">
+            <div class="recommendation-card">
+                <h3><i class="fas fa-brain"></i> AI Recommendations</h3>
+                <div class="recommendations-list">
+                    <div class="recommendation-item urgent">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="recommendation-content">
+                            <h4>Irrigation Alert</h4>
+                            <p>Reduce watering in Zone A by 15% - soil moisture optimal</p>
+                            <span class="recommendation-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-item normal">
+                        <i class="fas fa-leaf"></i>
+                        <div class="recommendation-content">
+                            <h4>Crop Health</h4>
+                            <p>Apply organic fertilizer to Orchard Section B for optimal growth</p>
+                            <span class="recommendation-time">15 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-item info">
+                        <i class="fas fa-sun"></i>
+                        <div class="recommendation-content">
+                            <h4>Light Management</h4>
+                            <p>Light intensity optimal for photosynthesis - maintain current shade levels</p>
+                            <span class="recommendation-time">30 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-item success">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="recommendation-content">
+                            <h4>Harvest Schedule</h4>
+                            <p>Zone C mangoes ready for harvest in 3-5 days</p>
+                            <span class="recommendation-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-card">
+                <h3><i class="fas fa-cloud-sun"></i> Weather Forecast</h3>
+                <div class="weather-today">
+                    <div class="weather-current">
+                        <i class="fas fa-sun"></i>
+                        <span class="weather-temp">28°C</span>
+                        <span class="weather-desc">Partly Cloudy</span>
+                    </div>
+                </div>
+                <div class="weather-forecast">
+                    <div class="forecast-item">
+                        <span>Tomorrow</span>
+                        <i class="fas fa-cloud-rain"></i>
+                        <span>24-30°C</span>
+                    </div>
+                    <div class="forecast-item">
+                        <span>Day 3</span>
+                        <i class="fas fa-sun"></i>
+                        <span>26-32°C</span>
+                    </div>
+                    <div class="forecast-item">
+                        <span>Day 4</span>
+                        <i class="fas fa-cloud"></i>
+                        <span>23-28°C</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
